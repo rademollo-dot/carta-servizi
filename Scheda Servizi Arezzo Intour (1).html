@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheda Servizi - Fondazione Arezzo Intour</title>
+    <style>
+        :root {
+            --color-primary: #32b8c6;
+            --color-primary-hover: #1d748f;
+            --color-bg: #fcfcf9;
+            --color-surface: #ffffff;
+            --color-text: #134252;
+            --color-text-secondary: #626c71;
+            --color-border: rgba(94, 82, 64, 0.2);
+            --color-success: #208c8d;
+            --color-warning: #a84b2f;
+            --color-error: #c0152f;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+        }
+
+        body {
+            margin: 0;
+            padding: var(--space-20);
+        }
+
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: var(--space-24);
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: var(--space-20);
+        }
+
+        h1 {
+            margin: 0 0 var(--space-16) 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .header-subtitle {
+            color: var(--color-text-secondary);
+            font-size: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: var(--space-16);
+            margin-bottom: var(--space-20);
+            border-bottom: 1px solid var(--color-border);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: var(--space-16);
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 250ms ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--color-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            margin-bottom: var(--space-20);
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 250ms ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card h3 {
+            margin: 0 0 var(--space-16) 0;
+            font-size: 18px;
+            color: var(--color-primary);
+        }
+
+        .card p {
+            margin: var(--space-16) 0;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .card ul {
+            margin: var(--space-16) 0;
+            padding-left: 20px;
+        }
+
+        .card li {
+            margin-bottom: var(--space-16);
+            color: var(--color-text);
+        }
+
+        .info-block {
+            background: rgba(50, 184, 198, 0.08);
+            border-left: 4px solid var(--color-primary);
+            padding: var(--space-16);
+            margin: var(--space-20) 0;
+            border-radius: 4px;
+        }
+
+        .info-block strong {
+            color: var(--color-primary);
+        }
+
+        .contact-info {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            margin-top: var(--space-20);
+        }
+
+        .contact-info h4 {
+            margin: 0 0 var(--space-16) 0;
+            color: var(--color-primary);
+        }
+
+        .contact-item {
+            margin-bottom: var(--space-16);
+            padding-bottom: var(--space-16);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(50, 184, 198, 0.15);
+            color: var(--color-primary);
+            padding: 4px 12px;
+            border-radius: var(--radius-base);
+            font-size: 12px;
+            font-weight: 500;
+            margin-right: var(--space-16);
+            margin-bottom: var(--space-16);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-20);
+            margin-bottom: var(--space-20);
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                gap: var(--space-16);
+            }
+
+            .tab-btn {
+                padding: var(--space-16) var(--space-16);
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Carta dei Servizi</h1>
+            <p class="header-subtitle">Fondazione Arezzo Intour - Destination Management Organization</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('servizi')">Servizi</button>
+            <button class="tab-btn" onclick="switchTab('standard')">Standard di Qualità</button>
+            <button class="tab-btn" onclick="switchTab('diritti')">Diritti Utenti</button>
+            <button class="tab-btn" onclick="switchTab('contatti')">Contatti</button>
+        </div>
+
+        <!-- TAB 1: SERVIZI -->
+        <div id="servizi" class="tab-content active">
+            <div class="card">
+                <h3>🏛️ Chi Siamo</h3>
+                <p>La Fondazione Arezzo Intour è una Destination Management Organization (DMO) che promuove e gestisce l'offerta turistica e culturale del territorio di Arezzo.</p>
+                <div class="info-block">
+                    <strong>Missione:</strong> Valorizzare il patrimonio artistico, culturale e naturale dell'aretino, offrendo servizi di qualità a turisti, residenti e operatori economici.
+                </div>
+            </div>
+
+            <h2 style="margin-top: var(--space-24);">Servizi Principali</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>ℹ️ Informazione e Accoglienza</h3>
+                    <ul>
+                        <li>Uffici informativi turistici</li>
+                        <li>Consulenza personalizzata</li>
+                        <li>Assistenza multilingue</li>
+                        <li>Mappe e guide turistiche</li>
+                        <li>Informazioni su eventi e attrazioni</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🎭 Promozione e Marketing</h3>
+                    <ul>
+                        <li>Campagne promozionali</li>
+                        <li>Partecipazione a fiere e convention</li>
+                        <li>Sviluppo dell'immagine territoriale</li>
+                        <li>Relazioni con media e tour operator</li>
+                        <li>Strategie digitali di promozione</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🎪 Organizzazione Eventi</h3>
+                    <ul>
+                        <li>Concerti e spettacoli</li>
+                        <li>Manifestazioni culturali</li>
+                        <li>Festival tematici</li>
+                        <li>Coordinamento logistico</li>
+                        <li>Gestione della biglietteria</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🌐 Servizi Online</h3>
+                    <ul>
+                        <li>Portale turistico (discoverarezzo.it)</li>
+                        <li>Prenotazioni online</li>
+                        <li>Social media management</li>
+                        <li>App mobile dedicata</li>
+                        <li>Newsletter informativa</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🎫 Biglietteria</h3>
+                    <ul>
+                        <li>Vendita biglietti musei</li>
+                        <li>Pacchetti turistici</li>
+                        <li>Prenotazioni visite guidate</li>
+                        <li>Sistema di pagamento integrato</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Ricerca e Analisi</h3>
+                    <ul>
+                        <li>Monitoraggio flussi turistici</li>
+                        <li>Analisi mercato turistico</li>
+                        <li>Studi di settore</li>
+                        <li>Valutazione della soddisfazione</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: STANDARD DI QUALITÀ -->
+        <div id="standard" class="tab-content">
+            <div class="card">
+                <h3>✅ Impegni Qualittativi</h3>
+                <p>La Fondazione Arezzo Intour si impegna a garantire i seguenti standard di qualità:</p>
+
+                <h4>Tempi di Risposta</h4>
+                <div class="info-block">
+                    <ul>
+                        <li><strong>Email e form online:</strong> risposta entro 48 ore lavorative</li>
+                        <li><strong>Telefono:</strong> orario di ufficio 9:00-13:00 e 15:00-18:00</li>
+                        <li><strong>Presenziale:</strong> accoglienza immediate presso uffici informativi</li>
+                        <li><strong>Social media:</strong> risposta entro 24 ore</li>
+                    </ul>
+                </div>
+
+                <h4>Accessibilità</h4>
+                <ul>
+                    <li>Accessibilità fisica per persone con disabilità</li>
+                    <li>Percorsi tattili presso uffici informativi</li>
+                    <li>Ascensori e servizi igienici accessibili</li>
+                    <li>Assistenza specializzata su richiesta</li>
+                    <li>Informazioni in formato leggibile</li>
+                </ul>
+
+                <h4>Completezza Informazioni</h4>
+                <ul>
+                    <li>Dati aggiornati su orari di apertura musei e attrazioni</li>
+                    <li>Prezzi trasparenti per tutti i servizi</li>
+                    <li>Informazioni su accessibilità e servizi speciali</li>
+                    <li>Guida su percorsi e trasporti pubblici</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>📈 Indicatori di Performance</h3>
+                <div class="info-block">
+                    <ul>
+                        <li><strong>Tasso di soddisfazione utenti:</strong> target &gt; 85%</li>
+                        <li><strong>Tempo medio di risposta email:</strong> &lt; 24 ore</li>
+                        <li><strong>Accuratezza informazioni:</strong> verifica quindicinale</li>
+                        <li><strong>Disponibilità online:</strong> 99% uptime</li>
+                        <li><strong>Monitoraggio reclami:</strong> registrazione e follow-up entro 5 giorni</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: DIRITTI UTENTI -->
+        <div id="diritti" class="tab-content">
+            <div class="card">
+                <h3>👥 Diritti dei Cittadini e Turisti</h3>
+                <ul>
+                    <li><strong>Diritto all'informazione:</strong> accesso a informazioni complete e trasparenti</li>
+                    <li><strong>Diritto all'accessibilità:</strong> servizi disponibili per tutti, senza discriminazioni</li>
+                    <li><strong>Diritto di scelta:</strong> libertà nella selezione dei servizi offerti</li>
+                    <li><strong>Diritto alla riservatezza:</strong> trattamento dati secondo GDPR</li>
+                    <li><strong>Diritto di reclamo:</strong> possibilità di segnalare disservizi</li>
+                    <li><strong>Diritto alla trasparenza:</strong> conoscenza di standard, costi e procedure</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>⚖️ Doveri degli Utenti</h3>
+                <ul>
+                    <li>Usare i servizi in modo corretto e responsabile</li>
+                    <li>Rispettare le norme di condotta nelle strutture</li>
+                    <li>Fornire dati veritieri in caso di registrazione</li>
+                    <li>Rispettare gli orari di apertura e le limitazioni imposte</li>
+                    <li>Segnalare eventuali disservizi in modo costruttivo</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>📝 Procedura per Reclami</h3>
+                <div class="info-block">
+                    <strong>Come presentare un reclamo:</strong>
+                    <ol>
+                        <li>Email a: info@arezzointour.it</li>
+                        <li>Presenziale presso gli uffici informativi</li>
+                        <li>Modulo online sul sito www.arezzointour.it</li>
+                    </ol>
+                    <strong>Tempo di risposta:</strong> massimo 30 giorni
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: CONTATTI -->
+        <div id="contatti" class="tab-content">
+            <div class="contact-info">
+                <h4>📞 Fondazione Arezzo Intour</h4>
+                <div class="contact-item">
+                    <strong>Sede Legale:</strong><br>
+                    Via Albergotti 13, 52100 Arezzo (AR)
+                </div>
+                <div class="contact-item">
+                    <strong>Telefono:</strong><br>
+                    +39 0575 377 727
+                </div>
+                <div class="contact-item">
+                    <strong>Email:</strong><br>
+                    info@arezzointour.it
+                </div>
+                <div class="contact-item">
+                    <strong>Sito Web:</strong><br>
+                    www.arezzointour.it
+                </div>
+                <div class="contact-item">
+                    <strong>Portale Turistico:</strong><br>
+                    discover.arezzo.it
+                </div>
+                <div class="contact-item">
+                    <strong>Orari:</strong><br>
+                    Lunedì - Venerdì: 9:00 - 13:00 / 15:00 - 18:00<br>
+                    Sabato: 10:00 - 13:00 (stagionale)
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: var(--space-20);">
+                <h3>🏢 Uffici Informativi</h3>
+                <ul>
+                    <li><strong>Centro Storico:</strong> Piazza della Repubblica (temporaneo durante lavori)</li>
+                    <li><strong>Stazione:</strong> Presso Stazione Ferroviaria (stagionale)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Nascondi tutti i tab
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(tab => tab.classList.remove('active'));
+
+            // Rimuovi active dai button
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Mostra il tab selezionato
+            document.getElementById(tabName).classList.add('active');
+
+            // Attiva il button corrispondente
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
